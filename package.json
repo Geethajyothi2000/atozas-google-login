@@ -1,0 +1,86 @@
+{
+  "name": "atozas-google-login",
+  "version": "1.0.2",
+  "description": "A production-ready reusable Google Login and Email OTP verification component for React with built-in backend server",
+  "type": "module",
+  "main": "./dist/atozas-google-login.umd.js",
+  "module": "./dist/atozas-google-login.es.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/atozas-google-login.es.js"
+      },
+      "require": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/atozas-google-login.umd.js"
+      }
+    },
+    "./backend": {
+      "import": "./src/backend/index.js",
+      "require": "./src/backend/index.js"
+    },
+    "./backend/server": {
+      "import": "./src/backend/server.js",
+      "require": "./src/backend/server.js"
+    }
+  },
+  "files": [
+    "dist",
+    "src/backend",
+    "README.md",
+    ".env.example"
+  ],
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "prepublishOnly": "npm run build",
+    "publish:public": "npm publish --access public",
+    "server": "node src/backend/server.js",
+    "start:backend": "node src/backend/server.js"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "keywords": [
+    "react",
+    "google",
+    "oauth",
+    "login",
+    "authentication",
+    "google-login",
+    "otp",
+    "email-otp",
+    "email-verification",
+    "two-factor",
+    "express",
+    "backend",
+    "smtp",
+    "nodemailer"
+  ],
+  "author": "",
+  "license": "MIT",
+  "peerDependencies": {
+    "react": "^18.0.0",
+    "react-dom": "^18.0.0",
+    "@react-oauth/google": "^0.12.1"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "cors": "^2.8.5",
+    "nodemailer": "^6.9.7",
+    "dotenv": "^16.3.1",
+    "google-auth-library": "^9.2.0"
+  },
+  "devDependencies": {
+    "@types/react": "^18.2.43",
+    "@types/react-dom": "^18.2.17",
+    "@vitejs/plugin-react": "^4.2.1",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "typescript": "^5.3.3",
+    "vite": "^5.0.8"
+  }
+}

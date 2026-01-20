@@ -1,0 +1,16 @@
+src/
+node_modules/
+.git/
+.gitignore
+.env
+.env.local
+*.log
+.vscode/
+.idea/
+tsconfig.json
+vite.config.ts
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
